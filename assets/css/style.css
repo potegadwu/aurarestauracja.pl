@@ -432,12 +432,13 @@ header.site-header {
 }
 
 /* =========================================================
-   STOPKA (SZLACHETNA GŁĘBOKA CZERŃ #141414, BIAŁY TEKST)
+   STOPKA (CZYSTA BIEL #FFFFFF, CIEMNA TYPOGRAFIA + AKCENT CI)
    ========================================================= */
 footer.site-footer {
   padding: 80px 24px 36px;
-  background-color: #141414;
-  color: #ffffff;
+  background-color: #ffffff;
+  color: var(--aura-dark);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .footer-container {
@@ -454,7 +455,7 @@ footer.site-footer {
   font-family: var(--font-heading);
   font-size: clamp(2rem, 2.7vw, 2.5rem);
   font-weight: 600;
-  color: #ffffff;
+  color: var(--aura-dark);
   line-height: 1.15;
   margin-bottom: 24px;
   letter-spacing: -0.01em;
@@ -468,7 +469,7 @@ footer.site-footer {
   font-size: 1.125rem; /* 18px */
   font-weight: 300;
   line-height: 1.85;
-  color: #ffffff;
+  color: var(--aura-dark);
 }
 
 .footer-text-block p {
@@ -480,15 +481,14 @@ footer.site-footer {
 }
 
 .footer-link-item {
-  color: #ffffff;
+  color: var(--aura-dark);
   text-decoration: none;
   transition: var(--transition);
   display: inline-block;
 }
 
 .footer-link-item:hover {
-  color: #ffffff;
-  opacity: 0.85;
+  color: var(--aura-teal);
   text-decoration: underline;
 }
 
@@ -510,7 +510,7 @@ footer.site-footer {
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: var(--aura-teal-text);
   margin-bottom: 22px;
 }
 
@@ -526,7 +526,7 @@ footer.site-footer {
   justify-content: center;
   width: 26px;
   height: 26px;
-  color: #ffffff;
+  color: var(--aura-dark);
   transition: var(--transition);
 }
 
@@ -537,7 +537,7 @@ footer.site-footer {
 }
 
 .footer-social-link:hover {
-  opacity: 0.8;
+  color: var(--aura-teal);
   transform: translateY(-2px);
 }
 
@@ -545,13 +545,12 @@ footer.site-footer {
   max-width: 1280px;
   margin: 0 auto;
   padding-top: 28px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-size: 0.85rem;
-  color: #ffffff;
-  opacity: 0.85;
+  color: var(--aura-gray);
 }
 
 .footer-bottom a {
@@ -561,6 +560,7 @@ footer.site-footer {
 }
 
 .footer-bottom a:hover {
+  color: var(--aura-teal);
   text-decoration: underline;
 }
 
@@ -1282,7 +1282,7 @@ select.field-underline {
    ========================================================= */
 .menu-main-content {
   background-color: #ffffff;
-  padding-bottom: 80px;
+  padding-bottom: 0;
 }
 
 .menu-hero {
@@ -2369,6 +2369,7 @@ select.field-underline {
   letter-spacing: -0.01em;
   line-height: 1.2;
   margin: 0;
+  text-align: left;
 }
 
 .delivery-text-content {
@@ -2390,54 +2391,82 @@ select.field-underline {
   color: #222222;
 }
 
+.delivery-ctc-row {
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: #222222;
+  margin: 2px 0 0 0;
+}
+
+.delivery-ctc-link {
+  color: var(--aura-teal-text);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1.5px solid rgba(0, 158, 181, 0.45);
+  padding-bottom: 1px;
+  transition: var(--transition);
+}
+
+.delivery-ctc-link:hover {
+  color: var(--aura-teal-dark);
+  border-bottom-color: var(--aura-teal-dark);
+}
+
 .delivery-actions-clean {
   display: flex;
-  gap: 16px;
+  gap: 20px;
   flex-wrap: wrap;
   align-items: center;
-  margin: 10px 0 16px 0;
+  margin: 8px 0 12px 0;
 }
 
-.btn-delivery-clean-call {
+/* Kółka akcji zgodne ze stylem okrągłego przycisku REZERWUJ STOLIK */
+.btn-circle-action {
+  width: 101px;
+  height: 101px;
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: var(--aura-teal);
-  color: #ffffff;
-  padding: 13px 24px;
-  border-radius: 30px;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-main);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
   text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 500;
-  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
-  box-shadow: 0 4px 14px rgba(0, 158, 181, 0.25);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: var(--transition);
 }
 
-.btn-delivery-clean-call:hover {
-  background: #007c8f;
+.btn-circle-action--primary {
+  background-color: var(--aura-teal);
   color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0, 158, 181, 0.35);
+  border: none;
+  box-shadow: 0 4px 18px rgba(0, 158, 181, 0.35);
 }
 
-.btn-delivery-clean-menu {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #1f2326;
+.btn-circle-action--primary:hover {
+  background-color: var(--aura-teal-dark);
   color: #ffffff;
-  padding: 13px 24px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 500;
-  transition: transform 0.25s ease, background-color 0.25s ease;
+  transform: scale(1.04);
+  box-shadow: 0 8px 24px rgba(0, 158, 181, 0.45);
 }
 
-.btn-delivery-clean-menu:hover {
-  background: #363b40;
+.btn-circle-action--outline {
+  background-color: #ffffff;
+  color: var(--aura-teal-text);
+  border: 1.5px solid var(--aura-teal);
+  box-shadow: 0 4px 14px rgba(0, 158, 181, 0.12);
+}
+
+.btn-circle-action--outline:hover {
+  background-color: var(--aura-teal);
   color: #ffffff;
-  transform: translateY(-2px);
+  transform: scale(1.04);
+  box-shadow: 0 8px 24px rgba(0, 158, 181, 0.35);
 }
 
 .delivery-info-blocks {
@@ -2556,5 +2585,98 @@ select.field-underline {
   background-color: #ffffff;
 }
 
+/* =========================================================
+   PODSTRONA KARTA PODARUNKOWA (karta-podarunkowa.html)
+   ========================================================= */
+.gift-lead {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--aura-dark);
+  margin: 0 auto 20px;
+}
 
+.gift-photo {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin: 0 auto 40px;
+}
 
+.gift-values {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 8px auto 48px;
+}
+
+.gift-value {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  padding: 30px 20px 26px;
+  border: 1px solid var(--aura-teal);
+  outline: 1px solid rgba(0, 158, 181, 0.35);
+  outline-offset: -7px;
+  background-color: #faf7f2;
+}
+
+.gift-value-amount {
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--aura-teal-text);
+}
+
+.gift-value-label {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--aura-gray);
+}
+
+/* =========================================================
+   PODSTRONA PRZYJĘCIA & EVENTY (przyjecia-eventy.html)
+   ========================================================= */
+.events-types {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin: 8px 0 56px;
+  text-align: center;
+}
+
+.events-type-title {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #1f2326;
+  margin-bottom: 8px;
+}
+
+.events-type p {
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: #4a4a4a;
+}
+
+.events-actions {
+  justify-content: center;
+  margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  .events-types {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
