@@ -677,6 +677,18 @@ footer.site-footer {
   transform: translateY(-2px);
 }
 
+.footer-brand-links {
+  margin-top: 14px;
+}
+
+.footer-career-link {
+  font-family: var(--font-main);
+  font-size: 0.96rem;
+  font-weight: 400;
+  color: #639eb0;
+  letter-spacing: 0.02em;
+}
+
 .footer-bottom {
   max-width: 1280px;
   margin: 0 auto;
