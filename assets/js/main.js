@@ -456,12 +456,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
 
+      function areSketchesReady() {
+        const imgs = Array.from(heroSlider.querySelectorAll('.sketch-hero-img'));
+        return imgs.length > 0 && imgs.every(img => img.complete && img.naturalWidth > 0);
+      }
+
       function scheduleNext() {
         if (autoTimer) clearTimeout(autoTimer);
         if (prefersReducedMotion) return;
         autoTimer = setTimeout(() => {
+          const nextIdx = (currentSlide + 1) % slides.length;
           if (!document.hidden && !isHoveringHero && !isAnyHeroVideoPlaying()) {
-            goToSlide(currentSlide + 1);
+            if (nextIdx !== 1 || areSketchesReady()) {
+              goToSlide(nextIdx);
+            }
           }
           scheduleNext();
         }, SLIDE_INTERVAL_MS);
