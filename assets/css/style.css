@@ -429,6 +429,8 @@ header.site-header {
   left: 50%;
   margin-left: -50.5px; /* Połowa szerokości 101px – wyśrodkowanie bez translateX w transform */
   z-index: 16;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: background-color 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 

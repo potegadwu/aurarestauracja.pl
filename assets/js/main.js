@@ -481,25 +481,21 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', syncHeaderHeightVar);
   window.addEventListener('load', syncHeaderHeightVar);
 
-  // 9. Alternating 2-Slide Hero Slider (3 Videos <-> 3 Watercolor Sketches)
+  // 9. Przełączany hero (zawsze start od filmów na mobile, tablecie i desktopie + przycisk "Poznaj Aurę")
+  try { localStorage.removeItem('aura_hero_last_slide'); } catch {}
   const heroSlider = document.getElementById('hero');
   if (heroSlider && heroSlider.classList.contains('hero-slider')) {
     const slides = Array.from(heroSlider.querySelectorAll('.hero-slide'));
     const toggleCircleBtn = document.getElementById('heroToggleBtn');
 
     if (slides.length > 1) {
-      let currentSlide = parseInt(heroSlider.getAttribute('data-active-slide') || '0', 10);
-      if (Number.isNaN(currentSlide) || currentSlide < 0 || currentSlide >= slides.length) {
-        currentSlide = 0;
-      }
-      let autoTimer = null;
-      let isHoveringHero = false;
-      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const SLIDE_INTERVAL_MS = 7500;
-
-      function isAnyHeroVideoPlaying() {
-        return Array.from(heroSlider.querySelectorAll('video')).some(v => !v.paused && !v.ended);
-      }
+      let currentSlide = 0;
+      heroSlider.setAttribute('data-active-slide', '0');
+      slides.forEach((s, i) => {
+        const isAct = i === 0;
+        s.classList.toggle('active', isAct);
+        s.setAttribute('aria-hidden', isAct ? 'false' : 'true');
+      });
 
       function pauseAllHeroVideos() {
         heroSlider.querySelectorAll('.video-card').forEach(card => {
@@ -528,49 +524,17 @@ document.addEventListener('DOMContentLoaded', () => {
           s.classList.toggle('active', isAct);
           s.setAttribute('aria-hidden', isAct ? 'false' : 'true');
         });
-      }
 
-      function areSketchesReady() {
-        const imgs = Array.from(heroSlider.querySelectorAll('.sketch-hero-img'));
-        return imgs.length > 0 && imgs.every(img => img.complete && img.naturalWidth > 0);
-      }
-
-      function scheduleNext() {
-        if (autoTimer) clearTimeout(autoTimer);
-        if (prefersReducedMotion) return;
-        autoTimer = setTimeout(() => {
-          const nextIdx = (currentSlide + 1) % slides.length;
-          if (!document.hidden && !isHoveringHero && !isAnyHeroVideoPlaying()) {
-            if (nextIdx !== 1 || areSketchesReady()) {
-              goToSlide(nextIdx);
-            }
-          }
-          scheduleNext();
-        }, SLIDE_INTERVAL_MS);
+        if (toggleCircleBtn) {
+          toggleCircleBtn.setAttribute('aria-pressed', currentSlide === 1 ? 'true' : 'false');
+        }
       }
 
       if (toggleCircleBtn) {
         toggleCircleBtn.addEventListener('click', () => {
           goToSlide(currentSlide + 1);
-          scheduleNext();
         });
       }
-
-      heroSlider.addEventListener('mouseenter', (e) => {
-        if (e.target && e.target.closest && e.target.closest('.hero-toggle-circle')) return;
-        isHoveringHero = true;
-      });
-      heroSlider.addEventListener('mouseleave', () => {
-        isHoveringHero = false;
-      });
-      heroSlider.addEventListener('focusin', () => {
-        isHoveringHero = true;
-      });
-      heroSlider.addEventListener('focusout', () => {
-        isHoveringHero = false;
-      });
-
-      scheduleNext();
     }
   }
 
