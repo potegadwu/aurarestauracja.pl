@@ -142,46 +142,133 @@
   </header>
 
   <!-- =========================================================
-       HERO: TRZY PIONOWE FILMY OBOK SIEBIE
+       HERO: WYMIENNY SLIDER (3 FILMY ↔ 3 SZKICE ARTYSTYCZNE)
        ========================================================= -->
   <main>
-    <section class="hero-videos-section" id="hero">
-      <div class="videos-grid">
+    <section class="hero-videos-section hero-slider" id="hero" aria-label="Prezentacja Restauracji Aura">
+      <div class="hero-slider-track">
 
-        <!-- FILM 1: Miejsce do którego chce się wracać (Klatka startowa: Rynek z góry) -->
-        <article class="video-card" data-video="1" data-start="0" tabindex="0" aria-label="Odtwórz film: Miejsce do którego chce się wracać">
-          <video 
-            src="assets/videos/miejsce-do-ktorego-chce-sie-wracac.mp4" 
-            poster="assets/images/poster_miejsce.jpg" 
-            preload="none" 
-            playsinline 
-            muted>
-          </video>
-          </article>
+        <!-- SLAJD 1: TRZY PIONOWE FILMY OBOK SIEBIE -->
+        <div class="hero-slide hero-slide-videos active" data-hero-slide="0" role="tabpanel" aria-label="Wideo restauracji Aura">
+          <div class="videos-grid">
 
-        <!-- FILM 2: Mule / Owoce morza (Klatka startowa: 00:00:01) -->
-        <article class="video-card" data-video="2" data-start="1.0" tabindex="0" aria-label="Odtwórz film: Świeże mule i owoce morza">
-          <video 
-            src="assets/videos/mule-owoce-morza.mp4" 
-            poster="assets/images/poster_mule.jpg" 
-            preload="none" 
-            playsinline 
-            muted>
-          </video>
-          </article>
+            <!-- FILM 1: Miejsce do którego chce się wracać (Klatka startowa: Rynek z góry) -->
+            <article class="video-card" data-video="1" data-start="0" tabindex="0" aria-label="Odtwórz film: Miejsce do którego chce się wracać">
+              <video 
+                src="assets/videos/miejsce-do-ktorego-chce-sie-wracac.mp4" 
+                poster="assets/images/poster_miejsce.jpg" 
+                preload="none" 
+                playsinline 
+                muted>
+              </video>
+            </article>
 
-        <!-- FILM 3: Soczysta Polędwica Wołowa (Klatka startowa: zbliżenie dania z kurkami i rozmarynem) -->
-        <article class="video-card" data-video="3" data-start="0" tabindex="0" aria-label="Odtwórz film: Soczysta polędwica wołowa">
-          <video 
-            src="assets/videos/soczysta-poledwica.mp4" 
-            poster="assets/images/poster_poledwica.jpg" 
-            preload="none" 
-            playsinline 
-            muted>
-          </video>
-          </article>
+            <!-- FILM 2: Mule / Owoce morza (Klatka startowa: 00:00:01) -->
+            <article class="video-card" data-video="2" data-start="1.0" tabindex="0" aria-label="Odtwórz film: Świeże mule i owoce morza">
+              <video 
+                src="assets/videos/mule-owoce-morza.mp4" 
+                poster="assets/images/poster_mule.jpg" 
+                preload="none" 
+                playsinline 
+                muted>
+              </video>
+            </article>
+
+            <!-- FILM 3: Soczysta Polędwica Wołowa (Klatka startowa: zbliżenie dania z kurkami i rozmarynem) -->
+            <article class="video-card" data-video="3" data-start="0" tabindex="0" aria-label="Odtwórz film: Soczysta polędwica wołowa">
+              <video 
+                src="assets/videos/soczysta-poledwica.mp4" 
+                poster="assets/images/poster_poledwica.jpg" 
+                preload="none" 
+                playsinline 
+                muted>
+              </video>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- SLAJD 2: TRZY PIONOWE SZKICE ARTYSTYCZNE OBOK SIEBIE -->
+        <div class="hero-slide hero-slide-sketches" data-hero-slide="1" role="tabpanel" aria-label="Szkice artystyczne restauracji Aura" aria-hidden="true">
+          <div class="sketches-hero-grid">
+            <figure class="sketch-hero-card">
+              <img 
+                src="assets/images/szkic_ciasto_kawa.jpg" 
+                alt="Daquoise &amp; Illy Caffe – szkic artystyczny" 
+                class="sketch-hero-img"
+                decoding="async">
+              <figcaption class="sketch-strip-caption">Daquoise &amp; Illy Caffe</figcaption>
+            </figure>
+            <figure class="sketch-hero-card">
+              <img 
+                src="assets/images/szkic_pergola_rynek.jpg" 
+                alt="Ostrowski rynek – szkic artystyczny" 
+                class="sketch-hero-img"
+                decoding="async">
+              <figcaption class="sketch-strip-caption">Ostrowski rynek</figcaption>
+            </figure>
+            <figure class="sketch-hero-card">
+              <img 
+                src="assets/images/szkic_wnetrze_lampy.jpg" 
+                alt="Rozgość się w dobrej Aurze – szkic artystyczny" 
+                class="sketch-hero-img"
+                decoding="async">
+              <figcaption class="sketch-strip-caption">Rozgość się w dobrej Aurze</figcaption>
+            </figure>
+          </div>
+        </div>
 
       </div>
+
+      <!-- DYSKRETNE STEROWANIE SLIDEREM HERO -->
+      <button type="button" class="hero-slider-arrow hero-slider-arrow--prev" aria-label="Poprzedni widok prezentacji">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+      </button>
+      <button type="button" class="hero-slider-arrow hero-slider-arrow--next" aria-label="Następny widok prezentacji">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+      </button>
+
+      <div class="hero-slider-dots" role="tablist" aria-label="Wybierz wersję prezentacji">
+        <button type="button" class="hero-dot active" data-slide-target="0" role="tab" aria-selected="true" aria-label="Pokazuj filmy">
+          <span class="hero-dot-indicator" aria-hidden="true"></span>
+          <span class="hero-dot-label">Filmy</span>
+        </button>
+        <button type="button" class="hero-dot" data-slide-target="1" role="tab" aria-selected="false" aria-label="Pokazuj szkice">
+          <span class="hero-dot-indicator" aria-hidden="true"></span>
+          <span class="hero-dot-label">Szkice</span>
+        </button>
+      </div>
+
+      <script>
+        (function () {
+          try {
+            var last = localStorage.getItem('aura_hero_last_slide');
+            var startSlide = (last === '0') ? 1 : 0;
+            localStorage.setItem('aura_hero_last_slide', String(startSlide));
+            var hero = document.getElementById('hero');
+            if (!hero) return;
+            hero.setAttribute('data-active-slide', String(startSlide));
+            if (startSlide === 1) {
+              var s0 = hero.querySelector('[data-hero-slide="0"]');
+              var s1 = hero.querySelector('[data-hero-slide="1"]');
+              var d0 = hero.querySelector('[data-slide-target="0"]');
+              var d1 = hero.querySelector('[data-slide-target="1"]');
+              if (s0 && s1) {
+                s0.classList.remove('active');
+                s0.setAttribute('aria-hidden', 'true');
+                s1.classList.add('active');
+                s1.removeAttribute('aria-hidden');
+              }
+              if (d0 && d1) {
+                d0.classList.remove('active');
+                d0.setAttribute('aria-selected', 'false');
+                d1.classList.add('active');
+                d1.setAttribute('aria-selected', 'true');
+              }
+            }
+          } catch (e) {}
+        })();
+      </script>
     </section>
 
     <!-- =========================================================

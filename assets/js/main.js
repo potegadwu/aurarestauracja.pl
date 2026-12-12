@@ -401,5 +401,108 @@ document.addEventListener('DOMContentLoaded', () => {
   syncHeaderHeightVar();
   window.addEventListener('resize', syncHeaderHeightVar);
   window.addEventListener('load', syncHeaderHeightVar);
+
+  // 9. Alternating 2-Slide Hero Slider (3 Videos <-> 3 Watercolor Sketches)
+  const heroSlider = document.getElementById('hero');
+  if (heroSlider && heroSlider.classList.contains('hero-slider')) {
+    const slides = Array.from(heroSlider.querySelectorAll('.hero-slide'));
+    const dots = Array.from(heroSlider.querySelectorAll('.hero-dot'));
+    const prevBtn = heroSlider.querySelector('.hero-slider-arrow--prev');
+    const nextBtn = heroSlider.querySelector('.hero-slider-arrow--next');
+
+    if (slides.length > 1) {
+      let currentSlide = parseInt(heroSlider.getAttribute('data-active-slide') || '0', 10);
+      if (Number.isNaN(currentSlide) || currentSlide < 0 || currentSlide >= slides.length) {
+        currentSlide = 0;
+      }
+      let autoTimer = null;
+      let isHoveringHero = false;
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const SLIDE_INTERVAL_MS = 7500;
+
+      function isAnyHeroVideoPlaying() {
+        return Array.from(heroSlider.querySelectorAll('video')).some(v => !v.paused && !v.ended);
+      }
+
+      function pauseAllHeroVideos() {
+        heroSlider.querySelectorAll('.video-card').forEach(card => {
+          const v = card.querySelector('video');
+          if (v && !v.paused) {
+            v.pause();
+            card.classList.remove('playing');
+          }
+        });
+      }
+
+      function goToSlide(index) {
+        const nextIdx = (index + slides.length) % slides.length;
+        if (nextIdx === currentSlide && slides[nextIdx].classList.contains('active')) return;
+        currentSlide = nextIdx;
+        heroSlider.setAttribute('data-active-slide', String(currentSlide));
+
+        if (currentSlide !== 0) {
+          pauseAllHeroVideos();
+        }
+
+        slides.forEach((s, i) => {
+          const isAct = i === currentSlide;
+          s.classList.toggle('active', isAct);
+          s.setAttribute('aria-hidden', isAct ? 'false' : 'true');
+        });
+        dots.forEach((d, i) => {
+          const isAct = i === currentSlide;
+          d.classList.toggle('active', isAct);
+          d.setAttribute('aria-selected', String(isAct));
+        });
+      }
+
+      function scheduleNext() {
+        if (autoTimer) clearTimeout(autoTimer);
+        if (prefersReducedMotion) return;
+        autoTimer = setTimeout(() => {
+          if (!document.hidden && !isHoveringHero && !isAnyHeroVideoPlaying()) {
+            goToSlide(currentSlide + 1);
+          }
+          scheduleNext();
+        }, SLIDE_INTERVAL_MS);
+      }
+
+      dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          const target = parseInt(dot.getAttribute('data-slide-target') || '0', 10);
+          goToSlide(target);
+          scheduleNext();
+        });
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          goToSlide(currentSlide - 1);
+          scheduleNext();
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          goToSlide(currentSlide + 1);
+          scheduleNext();
+        });
+      }
+
+      heroSlider.addEventListener('mouseenter', () => {
+        isHoveringHero = true;
+      });
+      heroSlider.addEventListener('mouseleave', () => {
+        isHoveringHero = false;
+      });
+      heroSlider.addEventListener('focusin', () => {
+        isHoveringHero = true;
+      });
+      heroSlider.addEventListener('focusout', () => {
+        isHoveringHero = false;
+      });
+
+      scheduleNext();
+    }
+  }
 });
 
