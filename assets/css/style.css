@@ -2810,13 +2810,17 @@ select.field-underline {
 .home-contact-section {
   background-color: #ffffff;
   width: 100%;
+  margin-top: 48px;
   scroll-margin-top: 105px;
 }
 
+.home-page .home-contact-section,
 .contact-page .home-contact-section {
-  padding-top: 24px;
+  margin-top: 0;
+  padding-top: 0;
 }
 
+.home-contact-section + footer.site-footer,
 .contact-page-main + footer.site-footer {
   border-top: none;
   padding-top: 52px;
@@ -2824,17 +2828,16 @@ select.field-underline {
 
 .home-contact-photo-wrap {
   width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 24px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
 }
 
 .home-contact-photo {
   width: 100%;
-  height: auto;
-  max-height: 700px;
+  height: clamp(230px, 31vw, 460px);
   object-fit: cover;
-  object-position: center;
+  object-position: center 42%;
   display: block;
 }
 
