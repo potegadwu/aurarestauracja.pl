@@ -2168,6 +2168,24 @@ select.field-underline {
   transform: scale(1.025);
 }
 
+.sketch-strip-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 40px 18px 18px;
+  background: linear-gradient(to top, rgba(250, 247, 242, 0.96) 0%, rgba(250, 247, 242, 0.78) 55%, rgba(250, 247, 242, 0) 100%);
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.45vw, 1.32rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: #1f2326;
+  text-align: center;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
 @media (max-width: 768px) {
   .sketches-strip-grid {
     grid-template-columns: 1fr;
