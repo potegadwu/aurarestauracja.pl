@@ -406,9 +406,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const heroSlider = document.getElementById('hero');
   if (heroSlider && heroSlider.classList.contains('hero-slider')) {
     const slides = Array.from(heroSlider.querySelectorAll('.hero-slide'));
-    const dots = Array.from(heroSlider.querySelectorAll('.hero-dot'));
-    const prevBtn = heroSlider.querySelector('.hero-slider-arrow--prev');
-    const nextBtn = heroSlider.querySelector('.hero-slider-arrow--next');
+    const toggleCircleBtn = document.getElementById('heroToggleBtn');
 
     if (slides.length > 1) {
       let currentSlide = parseInt(heroSlider.getAttribute('data-active-slide') || '0', 10);
@@ -449,11 +447,6 @@ document.addEventListener('DOMContentLoaded', () => {
           s.classList.toggle('active', isAct);
           s.setAttribute('aria-hidden', isAct ? 'false' : 'true');
         });
-        dots.forEach((d, i) => {
-          const isAct = i === currentSlide;
-          d.classList.toggle('active', isAct);
-          d.setAttribute('aria-selected', String(isAct));
-        });
       }
 
       function areSketchesReady() {
@@ -475,28 +468,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }, SLIDE_INTERVAL_MS);
       }
 
-      dots.forEach(dot => {
-        dot.addEventListener('click', () => {
-          const target = parseInt(dot.getAttribute('data-slide-target') || '0', 10);
-          goToSlide(target);
-          scheduleNext();
-        });
-      });
-
-      if (prevBtn) {
-        prevBtn.addEventListener('click', () => {
-          goToSlide(currentSlide - 1);
-          scheduleNext();
-        });
-      }
-      if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
+      if (toggleCircleBtn) {
+        toggleCircleBtn.addEventListener('click', () => {
           goToSlide(currentSlide + 1);
           scheduleNext();
         });
       }
 
-      heroSlider.addEventListener('mouseenter', () => {
+      heroSlider.addEventListener('mouseenter', (e) => {
+        if (e.target && e.target.closest && e.target.closest('.hero-toggle-circle')) return;
         isHoveringHero = true;
       });
       heroSlider.addEventListener('mouseleave', () => {

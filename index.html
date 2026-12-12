@@ -8,8 +8,8 @@
   <link rel="icon" type="image/png" href="assets/images/Aura_ikona.png?v=20261212d">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261212d">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Caveat:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261212e">
   <!-- SEO & AI START -->
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#009EB5">
@@ -200,15 +200,15 @@
                 alt="Daquoise &amp; Illy Caffe – szkic artystyczny" 
                 class="sketch-hero-img"
                 fetchpriority="high">
-              <figcaption class="sketch-strip-caption">Daquoise &amp; Illy Caffe</figcaption>
+              <figcaption class="sketch-hand-note sketch-note--bottom-left">Daquoise &amp; Illy Caffe</figcaption>
             </figure>
             <figure class="sketch-hero-card">
               <img 
                 src="assets/images/szkic_pergola_rynek.jpg?v=20261212d" 
-                alt="Ostrowski rynek – szkic artystyczny" 
+                alt="Aura Restauracja – szkic artystyczny" 
                 class="sketch-hero-img"
                 fetchpriority="high">
-              <figcaption class="sketch-strip-caption">Ostrowski rynek</figcaption>
+              <figcaption class="sketch-hand-note sketch-note--top-left">Aura Restauracja</figcaption>
             </figure>
             <figure class="sketch-hero-card">
               <img 
@@ -216,31 +216,17 @@
                 alt="Rozgość się w dobrej Aurze – szkic artystyczny" 
                 class="sketch-hero-img"
                 fetchpriority="high">
-              <figcaption class="sketch-strip-caption">Rozgość się w dobrej Aurze</figcaption>
+              <figcaption class="sketch-hand-note sketch-note--bottom-right">Rozgość się<br>w dobrej Aurze</figcaption>
             </figure>
           </div>
         </div>
 
       </div>
 
-      <!-- DYSKRETNE STEROWANIE SLIDEREM HERO -->
-      <button type="button" class="hero-slider-arrow hero-slider-arrow--prev" aria-label="Poprzedni widok prezentacji">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+      <!-- KÓŁKO POZNAJ AURĘ DO ZMIANY WIDOKU (FILMY ↔ SZKICE) -->
+      <button type="button" class="btn-circle-action btn-circle-action--primary hero-toggle-circle" id="heroToggleBtn" aria-label="Poznaj Aurę – przełącz między filmami i szkicami">
+        <span>Poznaj<br>Aurę</span>
       </button>
-      <button type="button" class="hero-slider-arrow hero-slider-arrow--next" aria-label="Następny widok prezentacji">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
-      </button>
-
-      <div class="hero-slider-dots" role="tablist" aria-label="Wybierz wersję prezentacji">
-        <button type="button" class="hero-dot active" data-slide-target="0" role="tab" aria-selected="true" aria-label="Pokazuj filmy">
-          <span class="hero-dot-indicator" aria-hidden="true"></span>
-          <span class="hero-dot-label">Filmy</span>
-        </button>
-        <button type="button" class="hero-dot" data-slide-target="1" role="tab" aria-selected="false" aria-label="Pokazuj szkice">
-          <span class="hero-dot-indicator" aria-hidden="true"></span>
-          <span class="hero-dot-label">Szkice</span>
-        </button>
-      </div>
 
       <script>
         (function () {
@@ -254,19 +240,11 @@
             if (startSlide === 1) {
               var s0 = hero.querySelector('[data-hero-slide="0"]');
               var s1 = hero.querySelector('[data-hero-slide="1"]');
-              var d0 = hero.querySelector('[data-slide-target="0"]');
-              var d1 = hero.querySelector('[data-slide-target="1"]');
               if (s0 && s1) {
                 s0.classList.remove('active');
                 s0.setAttribute('aria-hidden', 'true');
                 s1.classList.add('active');
                 s1.removeAttribute('aria-hidden');
-              }
-              if (d0 && d1) {
-                d0.classList.remove('active');
-                d0.setAttribute('aria-selected', 'false');
-                d1.classList.add('active');
-                d1.setAttribute('aria-selected', 'true');
               }
             }
           } catch (e) {}
@@ -485,6 +463,6 @@
 
 
 
-  <script src="assets/js/main.js?v=20261212d"></script>
+  <script src="assets/js/main.js?v=20261212e"></script>
 </body>
 </html>

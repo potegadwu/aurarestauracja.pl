@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Caveat:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&display=swap');
 
 :root {
   /* =========================================================
@@ -386,113 +386,53 @@ header.site-header {
   transform: scale(1.02);
 }
 
-.hero-slide-sketches .sketch-strip-caption {
-  padding-bottom: 54px;
-}
-
-.hero-slider-arrow {
+/* Odręczne podpisy na szkicach w różnych miejscach kompozycji */
+.sketch-hand-note {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 15;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  color: var(--aura-dark);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.28s ease, background-color 0.25s ease, transform 0.25s ease;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  z-index: 4;
+  font-family: 'Caveat', cursive;
+  font-size: clamp(1.22rem, 1.55vw, 1.52rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: #24211f;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  text-shadow: 0 1px 6px rgba(250, 247, 242, 0.9), 0 0 12px rgba(250, 247, 242, 0.75);
 }
 
-.hero-slider:hover .hero-slider-arrow,
-.hero-slider:focus-within .hero-slider-arrow {
-  opacity: 0.92;
+.sketch-note--bottom-left {
+  bottom: 22px;
+  left: 24px;
+  text-align: left;
+  transform: rotate(-1.4deg);
 }
 
-.hero-slider-arrow:hover {
-  background: #ffffff;
-  color: var(--aura-teal-dark);
-  transform: translateY(-50%) scale(1.06);
+.sketch-note--top-left {
+  top: 22px;
+  left: 24px;
+  text-align: left;
+  transform: rotate(-1.2deg);
 }
 
-.hero-slider-arrow svg {
-  width: 22px;
-  height: 22px;
-  fill: currentColor;
+.sketch-note--bottom-right {
+  bottom: 22px;
+  right: 24px;
+  text-align: right;
+  max-width: 190px;
+  transform: rotate(-1.4deg);
 }
 
-.hero-slider-arrow--prev {
-  left: 18px;
-}
-
-.hero-slider-arrow--next {
-  right: 18px;
-}
-
-.hero-slider-dots {
+/* Kółko "Poznaj Aurę" do przełączania hero w stylu "Rezerwuj stolik" */
+.hero-toggle-circle {
   position: absolute;
-  bottom: 14px;
+  bottom: 22px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 16;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
-  line-height: 1;
 }
 
-.hero-dot {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  border: none;
-  border-radius: 999px;
-  background: transparent;
-  color: #495057;
-  font-family: var(--font-main);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-.hero-dot-indicator {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: #adb5bd;
-  transition: background-color 0.25s ease;
-}
-
-.hero-dot.active {
-  background-color: var(--aura-teal);
-  color: #ffffff;
-}
-
-.hero-dot.active .hero-dot-indicator {
-  background-color: #ffffff;
-}
-
-.hero-dot:hover:not(.active) {
-  background-color: rgba(0, 158, 181, 0.1);
-  color: var(--aura-teal-dark);
+.hero-toggle-circle:hover {
+  transform: translateX(-50%) scale(1.04);
 }
 
 /* =========================================================
@@ -1431,15 +1371,21 @@ select.field-underline {
     height: 58vh;
     min-height: 360px;
   }
-  .hero-slider-arrow {
-    display: none;
-  }
-  .hero-slider-dots {
+  .hero-toggle-circle {
     top: 14px;
+    right: 14px;
+    left: auto;
     bottom: auto;
+    transform: none;
+    width: 74px;
+    height: 74px;
+    font-size: 0.68rem;
   }
-  .hero-slide-sketches .sketch-strip-caption {
-    padding-bottom: 24px;
+  .hero-toggle-circle:hover {
+    transform: scale(1.04);
+  }
+  .sketch-hand-note {
+    font-size: 1.25rem;
   }
   .home-contact-photo {
     height: clamp(200px, 52vw, 320px);
