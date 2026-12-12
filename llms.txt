@@ -1,0 +1,28 @@
+# Aura Restauracja à la carte
+
+> Restauracja Aura à la carte w sercu Rynku w Ostrowie Wielkopolskim (ul. Rynek 21). Nowoczesna kuchnia polska i europejska pod kierownictwem Szefa Kuchni Romana Wegnerowicza. Zawsze w dobrej aurze.
+
+## Podstawowe informacje
+- **Nazwa:** Restauracja Aura à la carte
+- **Adres:** ul. Rynek 21, 63-400 Ostrów Wielkopolski, Polska
+- **Rezerwacje stolików (telefon):** +48 533 212 120
+- **Zamówienia z dostawą (telefon):** +48 535 128 120
+- **Kontakt e-mail:** kontakt@aurarestauracja.pl
+- **Rekrutacja e-mail:** rekrutacja@aurarestauracja.pl
+- **Godziny otwarcia:**
+  - Poniedziałek – Sobota: 11:00 – do ostatniego gościa (kuchnia czynna do 22:00)
+  - Niedziela: 12:00 – 23:00 (kuchnia czynna do 22:00)
+
+## Podstrony serwisu
+- [Strona główna](https://aurarestauracja.pl/): O restauracji Aura, Szef Kuchni Roman Wegnerowicz, galeria dań i wnętrza.
+- [Karta menu i alergeny](https://aurarestauracja.pl/menu.html): Pełne menu (Przekąski, Dania główne, Zupy, Sałaty, Burgery, Menu dziecięce, Ciasta i desery, Napoje gorące, Napoje zimne, Alkohole) z wykazem alergenów (zgodnie z rozporządzeniem UE nr 1169/2011).
+- [Rezerwacja stolika](https://aurarestauracja.pl/rezerwacja.html): Rezerwacje telefoniczne i online, zasady zaliczki (10 zł od osoby zwracanej po przybyciu), brak gwarancji konkretnego numeru stolika.
+- [Karta podarunkowa / Voucher](https://aurarestauracja.pl/karta-podarunkowa.html): Vouchery prezentowe ważne 12 miesięcy, do wykorzystania w Restauracji Aura oraz Bistro&Cafe Bravo (ul. Rynek 15).
+- [Przyjęcia & Eventy](https://aurarestauracja.pl/przyjecia-eventy.html): Chrzciny, komunie, jubileusze, urodziny, spotkania rodzinne oraz wigilie i imprezy firmowe.
+- [Dostawa dań](https://aurarestauracja.pl/dostawa.html): Zamówienia telefoniczne z dowozem na terenie Ostrowa Wielkopolskiego i okolic (+48 535 128 120).
+- [Kariera](https://aurarestauracja.pl/kariera.html): Aktualna rekrutacja na stanowisko Kelner / Kelnerka (Aura i Bistro Bravo).
+- [Kontakt](https://aurarestauracja.pl/kontakt.html): Adres, godziny otwarcia i kontakt telefoniczny.
+
+## Social Media
+- Instagram: https://www.instagram.com/aura.restauracja
+- Facebook: https://m.facebook.com/profile.php/?id=61554936105531
