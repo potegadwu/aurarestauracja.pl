@@ -427,36 +427,37 @@ header.site-header {
   position: absolute;
   bottom: 22px;
   left: 50%;
-  transform: translateX(-50%);
+  margin-left: -50.5px; /* Połowa szerokości 101px – wyśrodkowanie bez translateX w transform */
   z-index: 16;
+  transition: background-color 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .hero-toggle-circle:hover {
-  transform: translateX(-50%) scale(1.04);
+  transform: scale(1.04);
 }
 
 /* =========================================================
    ABOUT: WITAMY W RESTAURACJI AURA (Załącznik 3 & 5)
    ========================================================= */
 .about-section {
-  padding: 96px 24px 80px;
+  padding: 40px 24px 32px;
   background-color: #ffffff;
   position: relative;
 }
 
 .about-container {
-  max-width: 880px;
+  max-width: 760px;
   margin: 0 auto;
   text-align: center;
 }
 
 .about-header {
-  margin-bottom: 28px;
+  margin-bottom: 14px;
 }
 
 .about-heading {
   font-family: var(--font-heading);
-  font-size: clamp(2.3rem, 4.4vw, 3.4rem);
+  font-size: clamp(1.65rem, 2.7vw, 2.15rem);
   font-weight: 500;
   color: var(--aura-teal); /* #009BB3 */
   letter-spacing: -0.01em;
@@ -466,6 +467,11 @@ header.site-header {
 .about-heading .brand-italic {
   font-style: italic;
   font-weight: 600;
+}
+
+.about-header .teal-divider-line {
+  width: 40px;
+  margin: 12px auto 16px;
 }
 
 .teal-divider-line {
@@ -479,18 +485,18 @@ header.site-header {
 .about-intro-text {
   display: flex;
   flex-direction: column;
-  gap: 15px;
-  font-size: 0.98rem;
+  gap: 9px;
+  font-size: 0.88rem;
   font-weight: 300;
-  line-height: 1.7;
+  line-height: 1.58;
   color: #4a4a4a;
 }
 
 .about-lead {
-  font-size: 1.08rem;
+  font-size: 0.94rem;
   font-weight: 400;
   color: #2b3035;
-  line-height: 1.7;
+  line-height: 1.58;
 }
 
 
@@ -499,7 +505,7 @@ header.site-header {
    CYTAT KULINARNY (JULIA CHILD - BEZ BEŻOWEGO PODLEWU)
    ========================================================= */
 .quote-section {
-  padding: 80px 24px 96px;
+  padding: 28px 24px 34px;
   background-color: #ffffff;
   text-align: center;
   position: relative;
@@ -507,7 +513,7 @@ header.site-header {
 }
 
 .quote-container {
-  max-width: 860px;
+  max-width: 700px;
   margin: 0 auto;
   position: relative;
   z-index: 1;
@@ -515,30 +521,30 @@ header.site-header {
 
 .quote-text {
   font-family: var(--font-quote);
-  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  font-size: clamp(1.18rem, 2.1vw, 1.55rem);
   font-style: italic;
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.45;
   color: var(--aura-teal); /* #009BB3 */
-  margin-bottom: 24px;
+  margin-bottom: 12px;
 }
 
 .quote-author {
   font-family: var(--font-main);
-  font-size: 0.92rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #7a8288;
   display: inline-flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .quote-author::before,
 .quote-author::after {
   content: '';
-  width: 36px;
+  width: 28px;
   height: 1.5px;
   background: var(--aura-teal);
   opacity: 0.45;
@@ -1371,18 +1377,24 @@ select.field-underline {
     height: 58vh;
     min-height: 360px;
   }
-  .hero-toggle-circle {
+  .btn-circle-action.hero-toggle-circle {
     top: 14px;
     right: 14px;
     left: auto;
     bottom: auto;
-    transform: none;
+    margin-left: 0;
     width: 74px;
     height: 74px;
     font-size: 0.68rem;
   }
-  .hero-toggle-circle:hover {
+  .btn-circle-action.hero-toggle-circle:hover {
     transform: scale(1.04);
+  }
+  .about-section {
+    padding: 30px 18px 24px;
+  }
+  .quote-section {
+    padding: 22px 18px 28px;
   }
   .sketch-hand-note {
     font-size: 1.25rem;
@@ -3232,7 +3244,8 @@ select.field-underline {
     width: 40px;
     height: 40px;
   }
-  .btn-circle-booking {
+  .btn-circle-booking,
+  .btn-circle-action.hero-toggle-circle {
     width: 68px;
     height: 68px;
     font-size: 0.64rem;
