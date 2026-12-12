@@ -2810,6 +2810,16 @@ select.field-underline {
 .home-contact-section {
   background-color: #ffffff;
   width: 100%;
+  scroll-margin-top: 105px;
+}
+
+.contact-page .home-contact-section {
+  padding-top: 24px;
+}
+
+.contact-page-main + footer.site-footer {
+  border-top: none;
+  padding-top: 52px;
 }
 
 .home-contact-photo-wrap {
