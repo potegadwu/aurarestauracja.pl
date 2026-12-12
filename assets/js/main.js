@@ -220,6 +220,14 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
+    if (targetBtn) {
+      const catNav = targetBtn.closest('.menu-categories-nav');
+      if (catNav && catNav.scrollWidth > catNav.clientWidth) {
+        const leftTarget = targetBtn.offsetLeft - (catNav.clientWidth / 2) + (targetBtn.offsetWidth / 2);
+        catNav.scrollTo({ left: Math.max(0, leftTarget), behavior: 'smooth' });
+      }
+    }
+
     categoryPanels.forEach(panel => {
       if (panel.getAttribute('data-category') === catId) {
         panel.classList.add('active');

@@ -1468,20 +1468,20 @@ select.field-underline {
 
 /* Dopisek o alergenach pod kategoriami (longiem, bez bolda, podkreślenia i linkowania) */
 .menu-allergens-notice {
-  margin-top: 8px;
+  margin: -6px 0 18px;
   text-align: center;
 }
 
 .allergens-hint-inline {
   font-family: var(--font-main);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 300;
   color: #555d65;
   margin: 0 auto;
   text-align: center;
   text-decoration: none;
   max-width: 820px;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 /* Panele kategorii dań */
@@ -1606,51 +1606,52 @@ select.field-underline {
   color: #5c646c;
 }
 
-/* Lista alergenów na dole strony */
+/* Lista alergenów na dole strony (kompaktowa, na białym tle bez apli) */
 .menu-allergens-section {
-  margin-top: 80px;
-  padding: 48px 36px;
-  background-color: #fbfcfc;
-  border: 1px solid var(--aura-border);
-  border-radius: var(--radius-md);
+  margin-top: 28px;
+  padding: 20px 0 4px;
+  background-color: #ffffff;
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 0;
 }
 
 .allergens-container {
-  max-width: 900px;
+  max-width: 980px;
   margin: 0 auto;
 }
 
 .allergens-title {
   font-family: var(--font-heading);
-  font-size: 1.85rem;
+  font-size: 1.15rem;
   font-weight: 500;
   color: var(--aura-teal-text);
   text-align: center;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .allergens-subtitle {
-  font-size: 0.95rem;
+  font-size: 0.78rem;
   font-weight: 400;
-  color: #555d65;
+  color: #7b848c;
   text-align: center;
-  margin-bottom: 28px;
+  margin-bottom: 14px;
 }
 
 .allergens-numbered-list {
   list-style: none;
   padding: 0;
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px 28px;
 }
 
 .allergens-numbered-list li {
-  font-size: 0.88rem;
+  font-size: 0.72rem;
   font-weight: 300;
-  line-height: 1.6;
-  color: #333333;
+  line-height: 1.42;
+  color: #687078;
 }
 
 .allergens-numbered-list strong {
@@ -3090,5 +3091,88 @@ select.field-underline {
   .tel-composite {
     grid-template-columns: 92px 1fr;
     gap: 10px;
+  }
+}
+
+/* Mobile Menu UX (1-wierszowy pasek kategorii, wygodne czytanie pozycji, 1 kolumna alergenów) */
+@media (max-width: 768px) {
+  .menu-page-wrapper {
+    padding: 0 16px 32px;
+  }
+  .menu-nav-sticky-section {
+    padding: 8px 0;
+    margin: 0 -16px 12px;
+  }
+  .menu-categories-nav {
+    justify-content: flex-start;
+    padding: 0 14px;
+  }
+  .categories-list {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  .category-item {
+    gap: 0;
+  }
+  .category-slash {
+    display: none;
+  }
+  .category-btn {
+    padding: 7px 14px;
+    font-size: 0.88rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 158, 181, 0.25);
+    background: #ffffff;
+  }
+  .category-btn.active {
+    background-color: var(--aura-teal);
+    color: #ffffff;
+    border-color: var(--aura-teal);
+    font-weight: 500;
+  }
+  .category-btn.active::after {
+    display: none;
+  }
+  .menu-allergens-notice {
+    margin: 0 0 14px;
+  }
+  .allergens-hint-inline {
+    font-size: 0.78rem;
+  }
+  .category-panel-header {
+    margin-bottom: 14px;
+  }
+  .category-title {
+    font-size: 1.75rem;
+    margin-bottom: 4px;
+  }
+  .category-subsections {
+    gap: 28px;
+  }
+  .subsection-title {
+    font-size: 1.18rem;
+    margin-bottom: 14px;
+  }
+  .menu-items-grid {
+    gap: 16px;
+  }
+  .menu-item-name,
+  .menu-item-price {
+    font-size: 1.02rem;
+  }
+  .menu-item-desc {
+    font-size: 0.9rem;
+    line-height: 1.48;
+  }
+  .menu-item-dots {
+    min-width: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .allergens-numbered-list {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
 }
