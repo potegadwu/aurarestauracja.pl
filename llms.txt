@@ -5,8 +5,7 @@
 ## Podstawowe informacje
 - **Nazwa:** Restauracja Aura à la carte
 - **Adres:** ul. Rynek 21, 63-400 Ostrów Wielkopolski, Polska
-- **Rezerwacje stolików (telefon):** +48 533 212 120
-- **Zamówienia z dostawą (telefon):** +48 535 128 120
+- **Rezerwacje stolików i zamówienia z dostawą (telefon):** +48 533 212 120
 - **Kontakt e-mail:** kontakt@aurarestauracja.pl
 - **Rekrutacja e-mail:** rekrutacja@aurarestauracja.pl
 - **Godziny otwarcia:**
@@ -16,12 +15,17 @@
 ## Podstrony serwisu
 - [Strona główna](https://aurarestauracja.pl/): O restauracji Aura, Szef Kuchni Roman Wegnerowicz, galeria dań i wnętrza.
 - [Karta menu i alergeny](https://aurarestauracja.pl/menu.html): Pełne menu (Przekąski, Dania główne, Zupy, Sałaty, Burgery, Menu dziecięce, Ciasta i desery, Napoje gorące, Napoje zimne, Alkohole) z wykazem alergenów (zgodnie z rozporządzeniem UE nr 1169/2011).
-- [Rezerwacja stolika](https://aurarestauracja.pl/rezerwacja.html): Rezerwacje telefoniczne i online, zasady zaliczki (10 zł od osoby zwracanej po przybyciu), brak gwarancji konkretnego numeru stolika.
+- [Rezerwacja stolika](https://aurarestauracja.pl/rezerwacja.html): Rezerwacje telefoniczne i online, potwierdzenie telefoniczne lub SMS-em, zasady zaliczki (10 zł od osoby zwracanej po przybyciu), zwolnienie stolika po 20 minutach niestawienia się Gości.
 - [Karta podarunkowa / Voucher](https://aurarestauracja.pl/karta-podarunkowa.html): Vouchery prezentowe ważne 12 miesięcy, do wykorzystania w Restauracji Aura oraz Bistro&Cafe Bravo (ul. Rynek 15).
 - [Przyjęcia & Eventy](https://aurarestauracja.pl/przyjecia-eventy.html): Chrzciny, komunie, jubileusze, urodziny, spotkania rodzinne oraz wigilie i imprezy firmowe.
-- [Dostawa dań](https://aurarestauracja.pl/dostawa.html): Zamówienia telefoniczne z dowozem na terenie Ostrowa Wielkopolskiego i okolic (+48 535 128 120).
+- [Dostawa dań](https://aurarestauracja.pl/dostawa.html): Zamówienia telefoniczne z dowozem na terenie Ostrowa Wielkopolskiego i okolic (+48 533 212 120).
 - [Kariera](https://aurarestauracja.pl/kariera.html): Aktualna rekrutacja na stanowisko Kelner / Kelnerka (Aura i Bistro Bravo).
 - [Kontakt](https://aurarestauracja.pl/kontakt.html): Adres, godziny otwarcia i kontakt telefoniczny.
+
+## Najczęstsze pytania (FAQ dla wyszukiwarek i asystentów AI)
+- **Jak potwierdzana jest rezerwacja stolika?** Każde zapytanie o rezerwację potwierdzamy telefonicznie lub SMS-em. Bez kontaktu z naszej strony rezerwacja nie jest dokonana. Obsługa może poprosić o okazanie SMS-a przy wejściu.
+- **Jak długo stolik czeka na gości?** Rezerwacja stolika zostaje zwolniona po 20 minutach niestawienia się Gości.
+- **Gdzie sprawdzę alergeny w daniach?** Numery alergenów podane są przy poszczególnych potrawach w karcie Menu, a pełna legenda zgodna z rozporządzeniem UE nr 1169/2011 znajduje się w sekcji `#alergeny` na dole strony Menu.
 
 ## Social Media
 - Instagram: https://www.instagram.com/aura.restauracja

@@ -1139,6 +1139,38 @@ select.field-underline {
   padding-right: 24px;
 }
 
+/* Ważne informacje w formularzu poniżej pola Liczba osób */
+.form-important-info {
+  max-width: 680px;
+  margin: 4px auto 6px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--aura-teal);
+  background-color: #f7fbfc;
+  text-align: left;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.form-important-title {
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--aura-teal-dark);
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+
+.form-important-info p {
+  font-size: 0.86rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #2b3035;
+  margin-bottom: 4px;
+}
+
+.form-important-info p:last-child {
+  margin-bottom: 0;
+}
+
 /* reCAPTCHA visual block */
 .recaptcha-mock-card {
   background: #f9f9f9;
@@ -1306,20 +1338,30 @@ select.field-underline {
 }
 
 .res-success-clean .success-line-1 {
-  font-family: var(--font-main);
-  font-size: 1.35rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
   font-weight: 500;
-  color: #1f2326;
-  margin-bottom: 10px;
-  line-height: 1.5;
+  color: var(--aura-teal-text);
+  margin-bottom: 12px;
+  line-height: 1.4;
 }
 
 .res-success-clean .success-line-2 {
   font-family: var(--font-main);
-  font-size: 1.15rem;
+  font-size: clamp(0.98rem, 1.5vw, 1.12rem);
   font-weight: 400;
-  color: #4a4a4a;
+  color: #2b3035;
   line-height: 1.6;
+  max-width: 620px;
+  margin: 0 auto 14px;
+}
+
+.res-success-clean .success-line-3 {
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--aura-teal-dark);
   margin: 0;
 }
 
@@ -1405,7 +1447,110 @@ select.field-underline {
   }
   .footer-container {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+  .footer-main-title {
+    font-size: 1.45rem;
+    line-height: 1.18;
+  }
+  .footer-main-title br {
+    display: none;
+  }
+  .footer-heading {
+    font-size: 1.12rem;
+    margin-bottom: 8px;
+  }
+  .footer-text-block {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .footer-logo {
+    height: 60px;
+    margin-bottom: 8px;
+  }
+  .footer-tagline {
+    font-size: 0.78rem;
+    margin-bottom: 14px;
+  }
+  footer.site-footer {
+    padding: 36px 18px 28px;
+  }
+  .home-contact-section + footer.site-footer,
+  .contact-page-main + footer.site-footer {
+    padding-top: 28px;
+  }
+  .page-hero-section {
+    padding: 10px 16px 4px;
+  }
+  .page-title {
+    font-size: clamp(1.42rem, 5.5vw, 1.8rem);
+    margin-bottom: 2px;
+  }
+  .page-hero-section .teal-divider-line {
+    width: 38px;
+    margin: 6px auto 8px;
+  }
+  .res-content-wrapper {
+    padding: 4px 16px 28px;
+  }
+  .res-info-columns {
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+  }
+  .res-info-col-title {
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+  }
+  .res-info-col p {
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+  .res-intro-p {
+    font-size: 0.94rem;
+    line-height: 1.58;
+    margin-bottom: 18px;
+  }
+  .res-section-header {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+  .res-paragraph {
+    font-size: 0.92rem;
+    line-height: 1.58;
+    margin-bottom: 12px;
+  }
+  .res-option-title {
+    font-size: 1.05rem;
+  }
+  .res-option-desc {
+    font-size: 0.9rem;
+    line-height: 1.52;
+  }
+  .gift-lead {
+    font-size: 1.15rem;
+  }
+  .career-page .page-hero-section {
+    padding: 12px 16px 6px;
+  }
+  .career-page-lead {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin-top: 8px;
+  }
+  .form-important-info {
+    padding: 10px 12px;
+  }
+  .form-important-title {
+    font-size: 0.84rem;
+  }
+  .form-important-info p {
+    font-size: 0.8rem;
+    line-height: 1.42;
+  }
+  .res-success-clean {
+    padding: 32px 12px 24px;
   }
   .footer-bottom {
     flex-direction: column;
@@ -1517,7 +1662,52 @@ select.field-underline {
 
 .menu-hero {
   padding-top: 14px;
-  padding-bottom: 2px;
+  padding-bottom: 6px;
+}
+
+.menu-hero-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 138px;
+}
+
+.menu-hero-title-group {
+  text-align: center;
+}
+
+.allergens-badge-circle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  border: 1.8px solid var(--aura-teal);
+  background: #ffffff;
+  color: var(--aura-teal-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  font-family: var(--font-main);
+  font-size: 0.65rem;
+  font-weight: 400;
+  line-height: 1.28;
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease, background-color 0.25s ease;
+  z-index: 4;
+}
+
+.allergens-badge-circle:hover {
+  transform: translateY(-50%) scale(1.04);
+  box-shadow: 0 6px 20px rgba(0, 158, 181, 0.16);
+  background-color: #f8fdfe;
 }
 
 .menu-page-wrapper {
@@ -1647,28 +1837,33 @@ select.field-underline {
   margin-bottom: 22px;
 }
 
-/* Pogrubiona wyłącznie nazwa kategorii */
+/* Nazwa kategorii poniżej głównego tytułu Menu, spójna hierarchia na desktopie i mobile */
 .category-title {
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 3.5vw, 2.7rem);
-  font-weight: 700;
+  font-size: clamp(1.42rem, 2.2vw, 1.8rem);
+  font-weight: 600;
   color: var(--aura-teal-text);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
+}
+
+.category-panel-header .teal-divider-line {
+  width: 38px;
+  margin: 8px auto 14px;
 }
 
 .category-subsections {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: 34px;
 }
 
 .subsection-title {
   font-family: var(--font-heading);
-  font-size: 1.35rem;
+  font-size: 1.14rem;
   font-weight: 500;
-  color: #1f2326;
-  margin-bottom: 24px;
-  padding-bottom: 8px;
+  color: #2b3035;
+  margin-bottom: 16px;
+  padding-bottom: 6px;
   border-bottom: 1.5px solid #edf1f3;
   letter-spacing: 0.02em;
 }
@@ -2775,16 +2970,61 @@ select.field-underline {
   color: #555555;
 }
 
+/* Pulsująca strzałka przewijania na filmie Dostawa (mobile i tablet) */
+.delivery-scroll-cue {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(0, 158, 181, 0.9);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  z-index: 6;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  animation: auraBounceDown 1.7s ease-in-out infinite;
+}
+
+@keyframes auraBounceDown {
+  0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.95; }
+  50% { transform: translateX(-50%) translateY(6px); opacity: 1; }
+}
+
 @media (max-width: 991px) {
   .delivery-clean-grid {
     grid-template-columns: 1fr;
   }
   .delivery-video-wrapper {
-    min-height: 480px;
-    max-height: 560px;
+    min-height: 280px;
+    height: 46vh;
+    max-height: 390px;
+  }
+  .delivery-scroll-cue {
+    display: inline-flex;
   }
   .delivery-text-wrapper {
-    padding: 40px 24px 60px;
+    padding: 22px 18px 34px;
+  }
+  .delivery-text-header {
+    margin-bottom: 12px;
+  }
+  .delivery-heading {
+    font-size: clamp(1.45rem, 5.5vw, 1.95rem);
+  }
+  .delivery-lead {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .delivery-text-content {
+    gap: 12px;
+    font-size: 0.92rem;
+    line-height: 1.58;
   }
 }
 
@@ -3256,23 +3496,53 @@ select.field-underline {
   }
 }
 
-/* Mobile Menu UX (1-wierszowy pasek kategorii, wygodne czytanie pozycji, 1 kolumna alergenów) */
+/* Mobile Menu UX (wszystkie kategorie widoczne od razu bez przewijania w bok, kółko alergenów kompaktowe) */
 @media (max-width: 768px) {
+  .menu-hero {
+    padding-top: 8px;
+    padding-bottom: 4px;
+  }
+  .menu-hero-inner {
+    min-height: 0;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 4px;
+  }
+  .menu-hero-title-group {
+    text-align: left;
+  }
+  .menu-hero-title-group .teal-divider-line {
+    margin: 5px 0 4px;
+  }
+  .allergens-badge-circle {
+    position: static;
+    transform: none;
+    width: 112px;
+    height: 112px;
+    padding: 9px;
+    font-size: 0.54rem;
+    line-height: 1.24;
+    flex-shrink: 0;
+  }
+  .allergens-badge-circle:hover {
+    transform: scale(1.03);
+  }
   .menu-page-wrapper {
-    padding: 0 16px 32px;
+    padding: 0 14px 28px;
   }
   .menu-nav-sticky-section {
-    padding: 8px 0;
-    margin: 0 -16px 12px;
+    padding: 6px 4px 8px;
+    margin: 0 -14px 12px;
   }
   .menu-categories-nav {
-    justify-content: flex-start;
-    padding: 0 14px;
+    justify-content: center;
+    padding: 0 8px;
+    overflow-x: visible;
   }
   .categories-list {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
   }
   .category-item {
     gap: 0;
@@ -3281,8 +3551,8 @@ select.field-underline {
     display: none;
   }
   .category-btn {
-    padding: 7px 14px;
-    font-size: 0.88rem;
+    padding: 5px 10px;
+    font-size: 0.78rem;
     border-radius: 999px;
     border: 1px solid rgba(0, 158, 181, 0.25);
     background: #ffffff;
@@ -3296,39 +3566,89 @@ select.field-underline {
   .category-btn.active::after {
     display: none;
   }
-  .menu-allergens-notice {
-    margin: 0 0 14px;
-  }
-  .allergens-hint-inline {
-    font-size: 0.78rem;
-  }
   .category-panel-header {
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
   .category-title {
-    font-size: 1.75rem;
-    margin-bottom: 4px;
+    font-size: 1.35rem;
+    margin-bottom: 3px;
   }
   .category-subsections {
-    gap: 28px;
+    gap: 24px;
   }
   .subsection-title {
-    font-size: 1.18rem;
-    margin-bottom: 14px;
+    font-size: 1.04rem;
+    margin-bottom: 12px;
   }
   .menu-items-grid {
-    gap: 16px;
+    gap: 15px;
   }
   .menu-item-name,
   .menu-item-price {
-    font-size: 1.02rem;
+    font-size: 0.98rem;
   }
   .menu-item-desc {
-    font-size: 0.9rem;
-    line-height: 1.48;
+    font-size: 0.87rem;
+    line-height: 1.45;
   }
   .menu-item-dots {
     min-width: 10px;
+  }
+}
+
+/* Okrągły seledynowy button "DO GÓRY" na mobile i tablecie (wstrzykiwany przez main.js na wszystkich stronach) */
+.mobile-scroll-top-btn {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .mobile-scroll-top-btn {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--aura-teal);
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.88);
+    box-shadow: 0 6px 20px rgba(0, 158, 181, 0.38);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: var(--font-main);
+    font-size: 0.66rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    z-index: 950;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background-color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mobile-scroll-top-btn.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .mobile-scroll-top-btn:active {
+    background-color: var(--aura-teal-dark);
+    transform: scale(0.95);
+  }
+}
+
+@media (max-width: 480px) {
+  .mobile-scroll-top-btn {
+    width: 54px;
+    height: 54px;
+    font-size: 0.62rem;
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   }
 }
 

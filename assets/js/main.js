@@ -29,57 +29,125 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 2. Interactive Video Hover Logic
-  // Video 1: starts at 0s (poster: aerial square)
-  // Video 2: starts at 1s (poster: mussels pot)
-  // Video 3: starts at 19s (poster: poledwica steak)
+  // 2. Interactive Video Logic (Desktop Hover + Mobile Scroll/Touch Autoplay, zawsze cicho / muted)
+  const heroSliderEl = document.getElementById('hero');
   const videoCards = document.querySelectorAll('.video-card');
+  const isTouchOrMobile = () =>
+    (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches) ||
+    window.innerWidth <= 1024;
+
+  function isVideoSlideVisible() {
+    if (!heroSliderEl || !heroSliderEl.classList.contains('hero-slider')) return true;
+    return heroSliderEl.getAttribute('data-active-slide') !== '1';
+  }
+
+  function tryPlayCardVideo(card) {
+    const video = card.querySelector('video');
+    if (!video || !isVideoSlideVisible()) return;
+    video.muted = true;
+    video.playsInline = true;
+    const p = video.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        card.classList.add('playing');
+      }).catch(() => {});
+    } else {
+      card.classList.add('playing');
+    }
+  }
+
+  function isCardInViewport(card) {
+    const r = card.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    return r.bottom > 40 && r.top < vh - 40;
+  }
+
+  function playVisibleMobileVideos() {
+    if (!isTouchOrMobile() || !isVideoSlideVisible()) return;
+    videoCards.forEach(card => {
+      if (isCardInViewport(card)) {
+        tryPlayCardVideo(card);
+      }
+    });
+  }
 
   videoCards.forEach(card => {
     const video = card.querySelector('video');
+    if (!video) return;
     const startTime = parseFloat(card.getAttribute('data-start') || '0');
+    video.muted = true;
+    video.playsInline = true;
 
     // Set initial video frame
     video.addEventListener('loadedmetadata', () => {
-      video.currentTime = startTime;
+      if (startTime > 0 && video.paused) {
+        try { video.currentTime = startTime; } catch {}
+      }
     });
 
     // Desktop hover play
     card.addEventListener('mouseenter', () => {
-      video.muted = true; // allow autoplay in modern browsers
-      video.play().then(() => {
-        card.classList.add('playing');
-      }).catch(err => {
-        console.log('Autoplay prevented:', err);
-      });
+      if (isTouchOrMobile()) return;
+      tryPlayCardVideo(card);
     });
 
     card.addEventListener('mouseleave', () => {
+      if (isTouchOrMobile()) return;
       video.pause();
-      video.currentTime = startTime;
+      if (startTime > 0) {
+        try { video.currentTime = startTime; } catch {}
+      }
       card.classList.remove('playing');
     });
 
-    // Touch / click toggle for mobile or click
-    card.addEventListener('click', (e) => {
-      // If clicking directly on card
+    // Click / tap toggle (silent)
+    card.addEventListener('click', () => {
       if (video.paused) {
-        video.muted = false; // unmute on explicit user click
-        video.play().then(() => {
-          card.classList.add('playing');
-        });
+        tryPlayCardVideo(card);
       } else {
         video.pause();
         card.classList.remove('playing');
       }
     });
 
-    // When video ends, loop or rewind to start
+    // Loop cleanly to start frame
     video.addEventListener('ended', () => {
-      video.currentTime = startTime;
-      video.play();
+      try { video.currentTime = startTime; } catch {}
+      tryPlayCardVideo(card);
     });
   });
+
+  if (videoCards.length > 0 && 'IntersectionObserver' in window) {
+    const videoObserver = new IntersectionObserver((entries) => {
+      if (!isTouchOrMobile()) return;
+      entries.forEach(entry => {
+        const card = entry.target;
+        const video = card.querySelector('video');
+        if (!video) return;
+        if (entry.isIntersecting && isVideoSlideVisible()) {
+          tryPlayCardVideo(card);
+        } else if (!entry.isIntersecting && !video.paused) {
+          video.pause();
+          card.classList.remove('playing');
+        }
+      });
+    }, { threshold: 0.25 });
+
+    videoCards.forEach(card => videoObserver.observe(card));
+  }
+
+  let mobileScrollTick = false;
+  function onMobileTouchOrScroll() {
+    if (!isTouchOrMobile() || mobileScrollTick) return;
+    mobileScrollTick = true;
+    requestAnimationFrame(() => {
+      playVisibleMobileVideos();
+      mobileScrollTick = false;
+    });
+  }
+  window.addEventListener('scroll', onMobileTouchOrScroll, { passive: true });
+  window.addEventListener('touchstart', onMobileTouchOrScroll, { passive: true });
+  window.addEventListener('touchmove', onMobileTouchOrScroll, { passive: true });
 
   // 3. Side Menu Drawer Logic
   const drawer = document.getElementById('sideMenuDrawer');
@@ -188,8 +256,12 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Hide form and form heading ("usun naglowek"), show clean confirmation message
+      // Hide form, info columns and form heading, show clean confirmation message
       resPageForm.style.display = 'none';
+      const infoCols = document.querySelector('.res-info-columns');
+      if (infoCols) {
+        infoCols.style.display = 'none';
+      }
       const formHeading = document.getElementById('formHeading');
       if (formHeading) {
         formHeading.style.display = 'none';
@@ -237,17 +309,20 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Ukryj tabelę alergenów oraz dopisek dla: alkohole, napoje zimne, napoje gorące (ciepłe)
+    // Ukryj tabelę alergenów oraz odznakę dla: alkohole, napoje zimne, napoje gorące (ciepłe)
     const noAllergenCategories = ['alkohole', 'napoje-zimne', 'napoje-gorace'];
     const allergensSection = document.getElementById('alergeny');
     const allergensNotice = document.querySelector('.menu-allergens-notice');
+    const allergensBadge = document.getElementById('menuAllergensBadge');
 
     if (noAllergenCategories.includes(catId)) {
       if (allergensSection) allergensSection.style.display = 'none';
       if (allergensNotice) allergensNotice.style.display = 'none';
+      if (allergensBadge) allergensBadge.style.display = 'none';
     } else {
       if (allergensSection) allergensSection.style.display = 'block';
       if (allergensNotice) allergensNotice.style.display = 'block';
+      if (allergensBadge) allergensBadge.style.display = '';
     }
 
     if (shouldScroll && targetPanel) {
@@ -367,7 +442,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const li = document.createElement('li');
       const a = document.createElement('a');
       a.href = srcLink.getAttribute('href');
-      a.textContent = srcLink.textContent.replace(/\s+/g, ' ').trim();
+      a.textContent = Array.from(srcLink.childNodes)
+        .map(node => (node.nodeName === 'BR' ? ' ' : (node.textContent || '')))
+        .join('')
+        .replace(/\s+/g, ' ')
+        .trim();
       if (srcLink.classList.contains('active')) {
         a.classList.add('active');
       }
@@ -440,6 +519,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (currentSlide !== 0) {
           pauseAllHeroVideos();
+        } else {
+          setTimeout(playVisibleMobileVideos, 60);
         }
 
         slides.forEach((s, i) => {
@@ -491,6 +572,59 @@ document.addEventListener('DOMContentLoaded', () => {
 
       scheduleNext();
     }
+  }
+
+  // 10. Okrągły seledynowy button "DO GÓRY" na mobile i tablecie na wszystkich podstronach
+  if (!document.querySelector('.mobile-scroll-top-btn')) {
+    const scrollTopBtn = document.createElement('button');
+    scrollTopBtn.type = 'button';
+    scrollTopBtn.className = 'mobile-scroll-top-btn';
+    scrollTopBtn.setAttribute('aria-label', 'Wróć na górę strony');
+    scrollTopBtn.innerHTML = '<span>Do<br>góry</span>';
+    document.body.appendChild(scrollTopBtn);
+
+    const toggleScrollTopVisibility = () => {
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = document.documentElement.scrollHeight || 0;
+      const winHeight = window.innerHeight || 0;
+      const nearBottom = docHeight > winHeight && (y + winHeight >= docHeight - 240);
+      scrollTopBtn.classList.toggle('is-visible', y > 160 || nearBottom);
+    };
+
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    window.addEventListener('scroll', toggleScrollTopVisibility, { passive: true });
+    window.addEventListener('resize', toggleScrollTopVisibility, { passive: true });
+    toggleScrollTopVisibility();
+  }
+
+  // 11. Płynne przewijanie na stronie Dostawa i do sekcji Alergenów
+  const deliveryCue = document.querySelector('.delivery-scroll-cue');
+  if (deliveryCue) {
+    deliveryCue.addEventListener('click', (e) => {
+      const target = document.getElementById('dostawaTresc');
+      if (!target) return;
+      e.preventDefault();
+      const headerH = siteHeader ? siteHeader.offsetHeight : 90;
+      const topPos = target.getBoundingClientRect().top + window.scrollY - headerH - 8;
+      window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+    });
+  }
+
+  const allergensBadgeLink = document.getElementById('menuAllergensBadge');
+  if (allergensBadgeLink) {
+    allergensBadgeLink.addEventListener('click', (e) => {
+      const target = document.getElementById('alergeny');
+      if (!target) return;
+      e.preventDefault();
+      const headerH = siteHeader ? siteHeader.offsetHeight : 90;
+      const stickyNav = document.querySelector('.menu-nav-sticky-section');
+      const navH = stickyNav ? stickyNav.offsetHeight : 60;
+      const topPos = target.getBoundingClientRect().top + window.scrollY - headerH - navH - 12;
+      window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+    });
   }
 });
 

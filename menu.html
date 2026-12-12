@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Karta Menu | Aura Restauracja à la carte | Ostrów Wielkopolski</title>
   <meta name="description" content="Zapoznaj się z naszym smacznym menu restauracji Aura w Ostrowie Wielkopolskim! Przekąski, dania główne, zupy, sałaty, burgery, ciasta, napoje i alkohole.">
   
@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261212f">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261212g">
   <!-- SEO & AI START -->
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#009EB5">
@@ -147,8 +147,15 @@
   <main class="menu-main-content">
     
     <section class="page-hero-section menu-hero">
-      <h1 class="page-title">Menu</h1>
-      <div class="teal-divider-line"></div>
+      <div class="menu-hero-inner">
+        <div class="menu-hero-title-group">
+          <h1 class="page-title">Menu</h1>
+          <div class="teal-divider-line"></div>
+        </div>
+        <a href="#alergeny" class="allergens-badge-circle" id="menuAllergensBadge" aria-label="Informacja o alergenach – przejdź do legendy na dole strony">
+          <span>Alergeny podane<br>są w formie numerów przy poszczególnych daniach.<br>Szczegóły sprawdź<br>na dole strony</span>
+        </a>
+      </div>
     </section>
 
     <div class="menu-page-wrapper">
@@ -220,11 +227,6 @@
   </ul>
 </nav>
       </section>
-
-      <!-- INFORMACJA O ALERGENACH POD PASKIEM KATEGORII (NIE PRZYKLEJA SIĘ NA TELEFONACH) -->
-      <div class="menu-allergens-notice">
-        <p class="allergens-hint-inline">Alergeny podane są w formie numerów przy poszczególnych daniach. Lista alergenów podana poniżej w dziale menu.</p>
-      </div>
 
       <!-- PANELE KATEGORII Z POZYCJAMI -->
       <div class="menu-panels-container">
@@ -3029,7 +3031,7 @@
     <div class="footer-container">
 
       <div class="footer-col footer-title-col">
-        <h2 class="footer-main-title">Lokalizacja<br>i godziny<br>otwarcia</h2>
+        <h2 class="footer-main-title">Lokalizacja <br>i godziny <br>otwarcia</h2>
       </div>
 
       <div class="footer-col footer-contact-col">
@@ -3071,6 +3073,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=20261212e"></script>
+  <script src="assets/js/main.js?v=20261212g"></script>
 </body>
 </html>

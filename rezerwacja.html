@@ -2,12 +2,12 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Rezerwacja stolika | Aura Restauracja à la carte | Ostrów Wielkopolski</title>
   <meta name="description" content="Zarezerwuj stolik w restauracji Aura w Ostrowie Wielkopolskim. Zadzwoń pod numer +48 533 212 120 lub wypełnij formularz rezerwacyjny online.">
   
   <link rel="icon" type="image/png" href="assets/images/Aura_ikona.png?v=20261212d">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261212f">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261212g">
   <!-- SEO & AI START -->
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#009EB5">
@@ -37,7 +37,39 @@
       "url": "https://aurarestauracja.pl/rezerwacja.html",
       "mainEntity": {
         "@id": "https://aurarestauracja.pl/#restaurant"
+      },
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://aurarestauracja.pl/rezerwacja.html#formularz",
+          "actionPlatform": [
+            "http://schema.org/DesktopWebPlatform",
+            "http://schema.org/MobileWebPlatform"
+          ]
+        }
       }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Jak potwierdzana jest rezerwacja stolika w Restauracji Aura?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Każdą przyjętą rezerwację potwierdzamy telefonicznie lub SMS-em na podany numer telefonu. Bez kontaktu z naszej strony rezerwacja nie jest dokonana. Obsługa może poprosić o okazanie SMS-a przy wejściu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ile trwa oczekiwanie na spóźnionych Gości i jaka jest zaliczka rezerwacyjna?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Po 20 minutach niestawienia się Gości rezerwacja stolika zostaje zwolniona. Pobierana jest zaliczka rezerwacyjna 10 zł od osoby, zwracana po przybyciu do restauracji."
+          }
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -120,12 +152,6 @@
           <p>
             Wybierz jedną z dwóch możliwych opcji rezerwacji stolika w restauracji Aura i dokonaj rezerwacji dzwoniąc pod numer <a href="tel:+48533212120" class="res-phone-link">+48 533 212 120</a> lub wypełniając formularz poniżej.
           </p>
-          <p>
-            Nie ma możliwości wyboru konkretnego stolika – przyjmujemy sugestie, ale z uwagi na wielkość sali i liczbę rezerwacji nie gwarantujemy wybranego miejsca.
-          </p>
-          <p>
-            Pobieramy zaliczkę rezerwacyjną 10 zł od osoby, zwracaną po przybyciu do restauracji.
-          </p>
         </div>
 
         <div class="res-info-col" aria-labelledby="headingOpcje">
@@ -141,10 +167,13 @@
         </div>
 
         <div class="res-info-col" aria-labelledby="headingZasady">
-          <h2 id="headingZasady" class="res-info-col-title">Ważne informacje dotyczące rezerwacji</h2>
-          <p>Prosimy o punktualne przybycie zgodnie z godziną rezerwacji. Po 20 minutach niestawienia się Gości rezerwacja stolika zostanie zwolniona.</p>
-          <p>Każdą przyjętą rezerwację potwierdzamy telefonicznie lub SMS-em na podany numer telefonu.</p>
-          <p>Obsługa może poprosić o okazanie SMS-a przy wejściu w celu weryfikacji potwierdzenia.</p>
+          <h2 id="headingZasady" class="res-info-col-title">Wybór stolika i zaliczka</h2>
+          <p>
+            Nie ma możliwości wyboru konkretnego stolika – przyjmujemy sugestie, ale z uwagi na wielkość sali i liczbę rezerwacji nie gwarantujemy wybranego miejsca.
+          </p>
+          <p>
+            Pobieramy zaliczkę rezerwacyjną 10 zł od osoby, zwracaną po przybyciu do restauracji.
+          </p>
         </div>
 
       </div>
@@ -285,6 +314,14 @@
             <div></div>
           </div>
 
+          <!-- WAŻNE INFORMACJE DOTYCZĄCE REZERWACJI (WIDOCZNE BEZPOŚREDNIO PONIŻEJ LICZBY OSÓB) -->
+          <div class="form-important-info" role="region" aria-labelledby="headingFormImportant">
+            <h3 id="headingFormImportant" class="form-important-title">Ważne informacje dotyczące rezerwacji</h3>
+            <p>Prosimy o punktualne przybycie zgodnie z godziną rezerwacji. Po 20 minutach niestawienia się Gości rezerwacja stolika zostanie zwolniona.</p>
+            <p>Każdą przyjętą rezerwację potwierdzamy telefonicznie lub SMS-em na podany numer telefonu.</p>
+            <p>Obsługa może poprosić o okazanie SMS-a przy wejściu w celu weryfikacji potwierdzenia.</p>
+          </div>
+
           <!-- WIERSZ 5: RECAPTCHA (ZAŁĄCZNIK) -->
           <div class="recaptcha-mock-card" id="recaptchaCard" tabindex="0" role="checkbox" aria-checked="false">
             <div class="recaptcha-left">
@@ -306,10 +343,11 @@
 
         </form>
 
-        <!-- KOMUNIKAT POTWIERDZENIA (CZYSTY TEKST NA BIAŁYM TLE, BEZ PTASZKA I BEZ RAMEK) -->
+        <!-- KOMUNIKAT POTWIERDZENIA (DESKTOP, TABLET I MOBILE) -->
         <div class="res-success-clean" id="resSuccessMessage" role="alert" aria-live="polite">
-          <p class="success-line-1">Dziękujemy za rezerwację stolika.</p>
-          <p class="success-line-2">Zadzwonimy lub napiszemy SMS, by potwierdzić Państwa rezerwację.</p>
+          <p class="success-line-1">Dziękujemy za złożenie zapytania o rezerwację stolika</p>
+          <p class="success-line-2">Zadzwonimy lub napiszemy SMS, by potwierdzić Państwa rezerwację. Bez kontaktu z naszej strony, rezerwacja nie jest dokonana.</p>
+          <p class="success-line-3">Pozdrawiamy, Aura Restauracja</p>
         </div>
 
       </section>
@@ -334,7 +372,7 @@
     <div class="footer-container">
 
       <div class="footer-col footer-title-col">
-        <h2 class="footer-main-title">Lokalizacja<br>i godziny<br>otwarcia</h2>
+        <h2 class="footer-main-title">Lokalizacja <br>i godziny <br>otwarcia</h2>
       </div>
 
       <div class="footer-col footer-contact-col">
@@ -376,6 +414,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=20261212e"></script>
+  <script src="assets/js/main.js?v=20261212g"></script>
 </body>
 </html>
